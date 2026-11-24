@@ -48,3 +48,4 @@ xlabel('Tempo (min)');
 ylabel('Variação de T_{2,medido} (%)');
 title('Resposta em malha fechada - degrau de 10% no setpoint em t = 1 min');
 legend('Setpoint (+10%)', 'PID curva de reação', 'PID oscilações contínuas', 'Location', 'best');
+saveas(gcf, fullfile(fileparts(mfilename('fullpath')), 'resposta_malha_fechada.png'));
