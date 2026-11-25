@@ -48,7 +48,11 @@ xlabel('Tempo (s)');
 ylabel('Temperatura (°C)');
 title('Malha fechada - Ziegler-Nichols vs ITAE (degrau de 10 °C)');
 legend('Setpoint (10 °C)', 'PID Ziegler-Nichols', 'PID ITAE (SP)', 'Location', 'best');
-saveas(gcf, fullfile(fileparts(mfilename('fullpath')), 'exercicio3_zn_itae.png'));
+outputDir = fullfile(fileparts(mfilename('fullpath')), 'gráficos', 'exercicio3');
+if ~isfolder(outputDir)
+    mkdir(outputDir);
+end
+saveas(gcf, fullfile(outputDir, 'exercicio3_zn_itae.png'));
 
 % Janela longa para Síntese Direta com tau_c = 1000 s (0 a 4000 s)
 t_slow = linspace(0, 4000, 4001);
@@ -62,4 +66,4 @@ xlabel('Tempo (s)');
 ylabel('Temperatura (°C)');
 title('Malha fechada - Síntese direta (\tau_c = 1000 s)');
 legend('Setpoint (10 °C)', 'PID síntese direta (\tau_c = 1000 s)', 'Location', 'best');
-saveas(gcf, fullfile(fileparts(mfilename('fullpath')), 'exercicio3_sintese_direta.png'));
+saveas(gcf, fullfile(outputDir, 'exercicio3_sintese_direta.png'));
