@@ -30,7 +30,8 @@ xlabel('Tempo (s)');
 ylabel('Variável controlada c(t) (%)');
 title('Exercício 4(c): resposta a degrau de 50% na referência');
 legend('Referência (50%)', 'PI Analógico', 'PI Digital (retangular à frente)', 'Location', 'best');
-outputDir = fullfile(fileparts(mfilename('fullpath')), 'gráficos', 'exercicio4');
+repositoryDir = fileparts(fileparts(mfilename('fullpath')));
+outputDir = fullfile(repositoryDir, 'gráficos', 'exercicio4');
 if ~isfolder(outputDir)
     mkdir(outputDir);
 end

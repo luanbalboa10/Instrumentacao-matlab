@@ -48,7 +48,8 @@ xlabel('Tempo (s)');
 ylabel('Temperatura (°C)');
 title('Malha fechada - Ziegler-Nichols vs ITAE (degrau de 10 °C)');
 legend('Setpoint (10 °C)', 'PID Ziegler-Nichols', 'PID ITAE (SP)', 'Location', 'best');
-outputDir = fullfile(fileparts(mfilename('fullpath')), 'gráficos', 'exercicio3');
+repositoryDir = fileparts(fileparts(mfilename('fullpath')));
+outputDir = fullfile(repositoryDir, 'gráficos', 'exercicio3');
 if ~isfolder(outputDir)
     mkdir(outputDir);
 end
